@@ -15,6 +15,13 @@ export function registerCommands(bot) {
   )
 
   bot.command("ping", (ctx) => ctx.reply("pong"))
+    bot.command("price", (ctx) =>
+    ctx.reply("Манікюр — 500 грн\nГель-лак — 700 грн\nПедикюр — 800 грн"),
+  )
+
+  bot.command("book", (ctx) =>
+    ctx.reply("Напишіть бажану дату й час, і ми вам зателефонуємо 💅"),
+  )
 
   bot.command("id", (ctx) => ctx.reply(`Chat id: ${ctx.chat.id}\nYour id: ${ctx.from?.id ?? "unknown"}`))
 
