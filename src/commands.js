@@ -1,24 +1,62 @@
-// Your bot's behaviour. Add commands here; grammY's docs (grammy.dev) cover
-// keyboards, sessions, files, inline queries and everything else.
 
-import { InlineKeyboard } from "grammy"
+import { Keyboard } from "grammy"
+
+const menu = new Keyboard()
+  .text("💅 Записатися")
+  .row()
+  .text("Ціни та послуги")
+  .text("Наші майстри")
+  .row()
+  .text("📍 Контакти")
+  .resized()
 
 export function registerCommands(bot) {
   bot.command("start", (ctx) =>
-    ctx.reply(`Hi ${ctx.from?.first_name ?? "there"}. I am alive and hosted on FadeHost. Send /help to see what I can do.`, {
-      reply_markup: new InlineKeyboard().text("Ping me", "ping"),
-    }),
+    ctx.reply(
+      "Вітаємо у Nail Room! 💅\nОберіть, що вас цікавить:",
+      { reply_markup: menu }
+    )
   )
 
   bot.command("help", (ctx) =>
-    ctx.reply(["Commands:", "/start  say hello", "/help   this list", "/ping   check I am awake", "/id     show chat and user ids", "", "Send me any text and I echo it back."].join("\n")),
+    ctx.reply("Скористайтеся кнопками меню нижче 👇", {
+      reply_markup: menu
+    })
   )
 
-  bot.command("ping", (ctx) => ctx.reply("pong"))
+  bot.hears("💅 Записатися", (ctx) =>
+    ctx.reply("Чудово! 💅 Скоро тут можна буде обрати послугу, майстра та зручний час.")
+  )
 
-  bot.command("id", (ctx) => ctx.reply(`Chat id: ${ctx.chat.id}\nYour id: ${ctx.from?.id ?? "unknown"}`))
+  bot.hears("Ціни та послуги", (ctx) =>
+    ctx.reply(
+      "💅 НАШІ ПОСЛУГИ\n\n" +
+      "Манікюр без покриття — 400 грн\n" +
+      "Манікюр + гель-лак — 650 грн\n" +
+      "Зняття + манікюр + покриття — 750 грн\n" +
+      "Педикюр — 700 грн\n" +
+      "Нарощування нігтів — 1000 грн"
+    )
+  )
 
-  bot.callbackQuery("ping", (ctx) => ctx.answerCallbackQuery({ text: "pong" }))
+  bot.hears("Наші майстри", (ctx) =>
+    ctx.reply(
+      "👩‍🎨 НАШІ МАЙСТРИ\n\n" +
+      "Анна — майстер манікюру\n" +
+      "Софія — майстер манікюру та педикюру\n" +
+      "Марія — майстер нігтьового сервісу"
+    )
+  )
 
-  bot.on("message:text", (ctx) => ctx.reply(ctx.message.text))
+  bot.hears("📍 Контакти", (ctx) =>
+    ctx.reply(
+      "📍 Nail Room\nГрафік роботи:\nПн–Пт: 09:00–20:00\nСб: 10:00–18:00\nНд: вихідний"
+    )
+  )
+
+  bot.on("message:text", (ctx) =>
+    ctx.reply("Будь ласка, скористайтеся кнопками меню 👇", {
+      reply_markup: menu
+    })
+  )
 }
